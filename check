@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Runs the tests and the CLI on the made-up samples. Offline, no file writes.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m apy_check samples/cd-six-month.json samples/savings-rounding.json samples/two-year-stepped.json samples/composite-three-year.json samples/tiered-a.json samples/statement-september.json > /dev/null
+for f in intro-rate tiered-b-single; do
+  set +e
+  python3 -B -m apy_check "samples/$f.json" > /dev/null
+  code=$?
+  set -e
+  if [ "$code" -ne 1 ]; then
+    echo "check: samples/$f.json exited $code, expected 1" >&2
+    exit 1
+  fi
+done
+echo "check: OK"
