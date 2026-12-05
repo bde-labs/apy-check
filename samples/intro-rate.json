@@ -1,0 +1,10 @@
+{
+  "kind": "stepped",
+  "principal": "1000",
+  "steps": [
+    {"rate": "7", "days": 91},
+    {"rate": "5", "days": 274}
+  ],
+  "stated_interest": "56.52",
+  "stated_apy": "5.75"
+}

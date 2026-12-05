@@ -1,0 +1,9 @@
+{
+  "kind": "composite",
+  "steps": [
+    {"rate": "5", "days": 365},
+    {"rate": "6", "days": 365},
+    {"rate": "7", "days": 365}
+  ],
+  "stated_apy": "6.00"
+}
