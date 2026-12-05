@@ -1,0 +1,11 @@
+{
+  "kind": "stepped",
+  "principal": "1000",
+  "compounding": "daily",
+  "steps": [
+    {"rate": "6", "days": 365},
+    {"rate": "6.5", "days": 365}
+  ],
+  "stated_interest": "133.13",
+  "stated_apy": "6.45"
+}
